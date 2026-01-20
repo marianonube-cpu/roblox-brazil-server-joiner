@@ -1,14 +1,64 @@
-# Roblox Brasil Server Joiner
+# 🇧🇷 Roblox Brasil Server Joiner
 
 ## Descripción
-Esta es una modificación de la página web de Roblox que detecta automáticamente servidores de Brasil y se une a ellos cuando intentas jugar un juego.
+Proyecto que detecta automáticamente servidores de Brasil en Roblox y se une a ellos. Disponible en **dos formatos**:
+1. **Extensión de Chrome** (Recomendado) - La forma más fácil y automática
+2. **Página web modificada** - Versión standalone
 
-## Archivos
+---
+
+## 🚀 Opción 1: Extensión de Chrome (RECOMENDADO)
+
+### ✨ La forma más fácil de usar
+
+La extensión de Chrome funciona automáticamente en **todas las páginas de Roblox**.
+
+### 📦 Instalación
+
+1. **Descarga la carpeta** `chrome-extension` de este repositorio
+
+2. **Abre Chrome** y ve a:
+   ```
+   chrome://extensions/
+   ```
+
+3. **Activa "Modo de desarrollador"** (esquina superior derecha)
+
+4. **Haz clic en "Cargar extensión sin empaquetar"**
+
+5. **Selecciona la carpeta** `chrome-extension`
+
+6. **Genera los iconos**: Abre `chrome-extension/crear_iconos.html` en tu navegador, descarga los 3 iconos y guárdalos en `chrome-extension/icons/`
+
+### 🎮 Uso de la extensión
+
+1. Una vez instalada, simplemente ve a **Roblox.com**
+2. Haz clic en cualquier juego
+3. La extensión **automáticamente**:
+   - 🔍 Buscará servidores de Brasil
+   - 🔔 Te mostrará notificaciones
+   - 🚀 Te unirá al servidor encontrado
+
+### ⚙️ Configuración de la extensión
+
+Haz clic en el icono de la extensión para:
+- ✅ Activar/desactivar la extensión
+- 🌎 Cambiar país objetivo (Brasil, USA, México, etc.)
+- 🔄 Activar/desactivar auto-unirse
+- 🐛 Activar modo debug
+
+**[📖 Ver documentación completa de la extensión →](chrome-extension/README.md)**
+
+---
+
+## 📄 Opción 2: Página Web Modificada
+
+### Archivos
 - `Inicia sesión en Roblox.html` - Página principal modificada
 - `brazil_server_joiner.js` - Script que detecta y se une a servidores de Brasil
 - `Inicia sesión en Roblox_files/` - Carpeta con recursos necesarios (CSS, JS, imágenes)
 
-## Cómo usar
+### Cómo usar
 
 ### Método 1: Abrir directamente
 1. Abre el archivo `Inicia sesión en Roblox.html` en tu navegador
@@ -124,5 +174,37 @@ Esta API retorna información de servidores incluyendo:
 - `playing` - Jugadores actuales
 - `playerTokens` - Lista de jugadores
 
+---
+
+## 🆚🆚 Comparación: Extensión vs Página Web
+
+| Característica | Extensión de Chrome | Página Web |
+|---------------|---------------------|-------------|
+| **Instalación** | Una vez, funciona siempre | Cada vez que quieras usar |
+| **Automatismo** | ✅ 100% automático | ⚠️ Requiere abrir archivo HTML |
+| **Notificaciones** | ✅ Sí, visuales | ❌ Solo en consola |
+| **Configuración** | ✅ Interfaz gráfica | ⚠️ Editar código |
+| **Multi-país** | ✅ 9 países fácil de cambiar | ⚠️ Editar código |
+| **Funciona en** | Todas las páginas de Roblox | Solo en el HTML modificado |
+| **Recomendado** | ✅ Sí | Para desarrollo/testing |
+
+---
+
+## 📚 Recursos
+
+- [Documentación de la Extensión](chrome-extension/README.md)
+- [Script JavaScript](brazil_server_joiner.js)
+- [Generador de Iconos](chrome-extension/crear_iconos.html)
+
+## 👥 Contribuir
+
+Las contribuciones son bienvenidas! Si tienes ideas para mejorar:
+1. Fork el repositorio
+2. Crea una rama para tu feature
+3. Haz commit de tus cambios
+4. Haz push y abre un Pull Request
+
 ## Créditos
-Modificación creada para detectar y unirse automáticamente a servidores de Brasil en Roblox.
+
+Proyecto creado con ❤️ para la comunidad de Roblox.
+Detecta y une automáticamente a servidores de Brasil (y otros países).
