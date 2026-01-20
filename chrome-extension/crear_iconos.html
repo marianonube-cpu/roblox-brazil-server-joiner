@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Crear Iconos - Brazil Server Joiner</title>
+</head>
+<body>
+    <h1>Generador de Iconos</h1>
+    <p>Abre la consola (F12) y descarga los iconos generados</p>
+    
+    <div id="previews"></div>
+
+    <script>
+        // Función para crear un icono
+        function createIcon(size) {
+            const canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+            
+            // Fondo con gradiente
+            const gradient = ctx.createLinearGradient(0, 0, size, size);
+            gradient.addColorStop(0, '#00a86b');
+            gradient.addColorStop(1, '#00c851');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, size, size);
+            
+            // Borde redondeado
+            ctx.globalCompositeOperation = 'destination-in';
+            ctx.beginPath();
+            ctx.arc(size/2, size/2, size/2 - 2, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.globalCompositeOperation = 'source-over';
+            
+            // Texto "BR"
+            ctx.fillStyle = 'white';
+            ctx.font = `bold ${size * 0.4}px Arial`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('BR', size/2, size/2);
+            
+            return canvas;
+        }
+
+        // Generar iconos de diferentes tamaños
+        const sizes = [16, 48, 128];
+        const previews = document.getElementById('previews');
+        
+        sizes.forEach(size => {
+            const canvas = createIcon(size);
+            
+            // Agregar preview
+            const container = document.createElement('div');
+            container.style.margin = '20px';
+            container.innerHTML = `<h3>icon${size}.png</h3>`;
+            container.appendChild(canvas);
+            previews.appendChild(container);
+            
+            // Crear enlace de descarga
+            canvas.toBlob(blob => {
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `icon${size}.png`;
+                a.textContent = `Descargar icon${size}.png`;
+                a.style.display = 'block';
+                a.style.marginBottom = '10px';
+                container.appendChild(a);
+            });
+        });
+        
+        console.log('✅ Iconos generados! Haz clic en los enlaces para descargarlos');
+        console.log('📁 Guarda los iconos en: chrome-extension/icons/');
+    </script>
+</body>
+</html>

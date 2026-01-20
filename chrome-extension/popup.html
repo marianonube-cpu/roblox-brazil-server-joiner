@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roblox Brazil Server Joiner</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 320px;
+            padding: 20px;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #fff;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            font-size: 18px;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .header p {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+
+        .flag {
+            font-size: 24px;
+        }
+
+        .setting {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+
+        .setting-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .setting-title {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .setting-desc {
+            font-size: 11px;
+            opacity: 0.7;
+            line-height: 1.4;
+        }
+
+        .toggle {
+            position: relative;
+            width: 48px;
+            height: 24px;
+            background: #555;
+            border-radius: 24px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .toggle.active {
+            background: #00c851;
+        }
+
+        .toggle-knob {
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border-radius: 50%;
+            transition: transform 0.3s;
+        }
+
+        .toggle.active .toggle-knob {
+            transform: translateX(24px);
+        }
+
+        .country-select {
+            width: 100%;
+            padding: 8px;
+            border-radius: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        .country-select option {
+            background: #1a1a2e;
+            color: white;
+        }
+
+        .status {
+            text-align: center;
+            padding: 12px;
+            background: rgba(0, 200, 81, 0.2);
+            border-radius: 8px;
+            margin-top: 12px;
+            font-size: 12px;
+        }
+
+        .status.inactive {
+            background: rgba(255, 107, 107, 0.2);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 16px;
+            font-size: 10px;
+            opacity: 0.5;
+        }
+
+        .manual-btn {
+            width: 100%;
+            padding: 10px;
+            background: linear-gradient(135deg, #00a86b 0%, #00c851 100%);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 12px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .manual-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 200, 81, 0.4);
+        }
+
+        .manual-btn:active {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>
+            <span class="flag">🇧🇷</span>
+            Brazil Server Joiner
+        </h1>
+        <p>Únete automáticamente a servidores de Brasil</p>
+    </div>
+
+    <div class="setting">
+        <div class="setting-header">
+            <div class="setting-title">Activar extensión</div>
+            <div class="toggle" id="enabledToggle">
+                <div class="toggle-knob"></div>
+            </div>
+        </div>
+        <div class="setting-desc">Activa o desactiva la búsqueda automática de servidores</div>
+    </div>
+
+    <div class="setting">
+        <div class="setting-header">
+            <div class="setting-title">Auto-unirse</div>
+            <div class="toggle" id="autoJoinToggle">
+                <div class="toggle-knob"></div>
+            </div>
+        </div>
+        <div class="setting-desc">Únete automáticamente al hacer clic en un juego</div>
+    </div>
+
+    <div class="setting">
+        <div class="setting-header">
+            <div class="setting-title">Debug Mode</div>
+            <div class="toggle" id="debugToggle">
+                <div class="toggle-knob"></div>
+            </div>
+        </div>
+        <div class="setting-desc">Muestra logs en la consola del navegador</div>
+    </div>
+
+    <div class="setting">
+        <div class="setting-title">País objetivo</div>
+        <select class="country-select" id="countrySelect">
+            <option value="BR">🇧🇷 Brasil</option>
+            <option value="US">🇺🇸 Estados Unidos</option>
+            <option value="MX">🇲🇽 México</option>
+            <option value="AR">🇦🇷 Argentina</option>
+            <option value="ES">🇪🇸 España</option>
+            <option value="JP">🇯🇵 Japón</option>
+            <option value="DE">🇩🇪 Alemania</option>
+            <option value="FR">🇫🇷 Francia</option>
+            <option value="GB">🇬🇧 Reino Unido</option>
+        </select>
+        <div class="setting-desc" style="margin-top: 8px;">Selecciona el país de los servidores que deseas buscar</div>
+    </div>
+
+    <div class="status" id="status">
+        ✅ Extensión activa
+    </div>
+
+    <div class="footer">
+        v1.0.0 - Hecho con ❤️ para la comunidad de Roblox
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>
