@@ -1,9 +1,14 @@
 # 🇧🇷 Roblox Brasil Server Joiner
 
 ## Descripción
-Proyecto que detecta automáticamente servidores de Brasil en Roblox y se une a ellos. Disponible en **dos formatos**:
-1. **Extensión de Chrome** (Recomendado) - La forma más fácil y automática
-2. **Página web modificada** - Versión standalone
+Proyecto que detecta automáticamente servidores de Brasil en Roblox y se une a ellos. Disponible en **múltiples formatos**:
+
+| Plataforma | Formato | Recomendación |
+|------------|---------|----------------|
+| 🖥️ PC/Laptop | Extensión de Chrome | ⭐ Recomendado |
+| 📱 Android | Userscript (Tampermonkey) | ⭐ Recomendado |
+| 💻 Windows | Aplicación .exe | Para usuarios avanzados |
+| 🌐 Universal | Página web modificada | Alternativa simple |
 
 ---
 
@@ -51,7 +56,50 @@ Haz clic en el icono de la extensión para:
 
 ---
 
-## 📄 Opción 2: Página Web Modificada
+## 📱 Opción 2: Android (Móvil)
+
+### ✨ Para tu celular Android
+
+Usa el script en tu dispositivo móvil con **Kiwi Browser** o **Firefox**.
+
+### 📦 Instalación en Android
+
+1. **Instala Kiwi Browser** desde Google Play Store
+
+2. **Instala Tampermonkey** en Kiwi Browser
+
+3. **Instala el script** `roblox-brazil-server-joiner.user.js`
+
+4. **¡Listo!** Verás un botón flotante 🇧🇷 en Roblox.com
+
+### 🎮 Uso en móvil
+
+- 👆 Toca cualquier juego para buscar servidores de Brasil
+- 🇧🇷 Toca el botón flotante para configurar
+- 🔔 Verás notificaciones en pantalla
+- 🚀 Se abrirá automáticamente la app de Roblox
+
+**[📖 Ver guía completa para Android →](mobile-userscript/README.md)**
+
+---
+
+## 💻 Opción 3: Aplicación Windows (.exe)
+
+### 🛠️ Para desarrolladores
+
+Si quieres crear una aplicación de escritorio independiente:
+
+- **Electron** - Aplicación web empaquetada
+- **Python + PyInstaller** - Aplicación Python compilada
+- **Atajo directo** - Forma rápida sin compilar
+
+**[📖 Ver instrucciones para crear .exe →](windows-app/README.md)**
+
+⚠️ **Nota**: Por facilidad, recomendamos usar la extensión de Chrome en lugar del .exe
+
+---
+
+## 🌐 Opción 4: Página Web Modificada
 
 ### Archivos
 - `Inicia sesión en Roblox.html` - Página principal modificada
@@ -176,25 +224,39 @@ Esta API retorna información de servidores incluyendo:
 
 ---
 
-## 🆚🆚 Comparación: Extensión vs Página Web
+## 🆚 Comparación: Todas las versiones
 
-| Característica | Extensión de Chrome | Página Web |
-|---------------|---------------------|-------------|
-| **Instalación** | Una vez, funciona siempre | Cada vez que quieras usar |
-| **Automatismo** | ✅ 100% automático | ⚠️ Requiere abrir archivo HTML |
-| **Notificaciones** | ✅ Sí, visuales | ❌ Solo en consola |
-| **Configuración** | ✅ Interfaz gráfica | ⚠️ Editar código |
-| **Multi-país** | ✅ 9 países fácil de cambiar | ⚠️ Editar código |
-| **Funciona en** | Todas las páginas de Roblox | Solo en el HTML modificado |
-| **Recomendado** | ✅ Sí | Para desarrollo/testing |
+| Característica | Extensión Chrome | Android (Móvil) | App .exe | Página Web |
+|---------------|---------------------|------------------|----------|-------------|
+| **Plataforma** | PC/Laptop | Android | Windows | Universal |
+| **Instalación** | Simple | Media | Compleja | Muy simple |
+| **Automatismo** | ✅ 100% | ✅ 100% | ✅ 100% | ✅ Sí |
+| **Notificaciones** | ✅ Visuales | ✅ Optimizadas móvil | ✅ Nativas | ❌ Consola |
+| **Configuración** | ✅ Popup | ✅ Botón flotante | ✅ Interfaz | ⚠️ Editar código |
+| **Multi-país** | ✅ 9 países | ✅ 4 países | ✅ Configurable | ⚠️ Editar código |
+| **Uso de memoria** | ~10-20 MB | ~5-10 MB | ~100-150 MB | Ninguno |
+| **Actualizaciones** | Automáticas | Automáticas | Manual | No aplica |
+| **Recomendado** | ⭐⭐⭐ PC | ⭐⭐⭐ Móvil | ⭐ Avanzados | ⭐ Testing |
 
 ---
 
 ## 📚 Recursos
 
-- [Documentación de la Extensión](chrome-extension/README.md)
-- [Script JavaScript](brazil_server_joiner.js)
-- [Generador de Iconos](chrome-extension/crear_iconos.html)
+### 💻 Para PC/Laptop
+- [Extensión de Chrome - Documentación completa](chrome-extension/README.md)
+- [Extensión de Chrome - Archivos](chrome-extension/)
+- [Generador de Iconos para la extensión](chrome-extension/crear_iconos.html)
+
+### 📱 Para Android
+- [Userscript para móvil - Documentación](mobile-userscript/README.md)
+- [Archivo .user.js para Tampermonkey](mobile-userscript/roblox-brazil-server-joiner.user.js)
+
+### 💻 Para Windows (.exe)
+- [Guía para crear aplicación .exe](windows-app/README.md)
+
+### 🌐 Universal
+- [Script JavaScript base](brazil_server_joiner.js)
+- [Página HTML modificada](Inicia%20sesión%20en%20Roblox.html)
 
 ## 👥 Contribuir
 
