@@ -1,0 +1,4 @@
+var Roblox = Roblox || {};
+Roblox.LangDynamic = Roblox.LangDynamic || {};
+Roblox.LangDynamic["Amp.FAEUpsell"] = {"Modal.ExternalLink.Title":"Verificación de edad requerida","Modal.ExternalLink.ButtonStart":"Empezar estimación de edad","Modal.ExternalLink.Text":"Comprueba tu edad para desbloquear Chat sin filtros y Voz de Equipo.","Modal.ExternalLink.ButtonCancel":"Cancelar","Modal.Failed.Title":"Error de verificación de edad","Modal.Failed.Text":"Algo salió mal. Inténtalo más tarde.","Modal.Failed.ButtonClose":"Cerrar","Modal.Failed.ButtonRetry":"Reintentar","Modal.Loading.Text":"Esto puede tardar unos instantes. Si cancelas, es posible que no se verifique tu edad.","Modal.Loading.ButtonCancel":"Cancelar"};
+window.Roblox && window.Roblox.BundleDetector && window.Roblox.BundleDetector.bundleDetected("DynamicLocalizationResourceScript_Amp.FAEUpsell");
